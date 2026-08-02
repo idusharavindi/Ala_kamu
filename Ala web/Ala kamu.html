@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Ultra-Chip Factory 3000</title>
+  
+  <!-- Import Rubik Font from Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      background: radial-gradient(circle at center, #8C5D53 0%, #4a2d27 100%);
+      color: #fff;
+      font-family: "Rubik", sans-serif;
+      font-optical-sizing: auto;
+      font-weight: 400;
+      font-style: normal;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      margin: 0;
+      padding-bottom: 40px; /* Space for footer */
+      box-sizing: border-box;
+      overflow: hidden;
+      transition: background 0.8s ease; /* Smooth background glow transition */
+    }
+
+    /* Golden Background Glow for Page 3 when chips are ready */
+    body.ready-glow {
+      background: radial-gradient(circle at center, #b8860b 0%, #3e2008 100%) !important;
+    }
+
+    h1 {
+      color: #ffd700;
+      text-shadow: 0 0 12px rgba(255, 215, 0, 0.6);
+      margin-bottom: 5px;
+      letter-spacing: 1px;
+      font-size: 2.2rem;
+      font-weight: 800;
+      text-align: center;
+      padding: 0 10px;
+    }
+
+    h2 {
+      color: #fff;
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin: 5px 0;
+      text-align: center;
+      padding: 0 10px;
+    }
+
+    p {
+      color: #f1d7d0;
+      font-size: 1.05rem;
+      font-weight: 400;
+      letter-spacing: 0.5px;
+      text-align: center;
+      margin-top: 5px;
+      padding: 0 10px;
+    }
+
+    /* Small humor note style */
+    .subtitle-note {
+      font-size: 0.85rem !important;
+      color: #e2b3a8;
+      font-style: italic;
+      opacity: 0.85;
+      margin-top: 2px !important;
+      margin-bottom: 8px !important;
+    }
+
+    /* Page Navigation System */
+    .page {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.5s ease, transform 0.5s ease;
+      width: 100%;
+    }
+
+    .hidden {
+      display: none !important;
+      opacity: 0;
+      transform: scale(0.95);
+    }
+
+    /* PAGE 1 STYLES */
+    .factory-floor {
+      position: relative;
+      width: 300px;
+      height: 300px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .potato {
+      font-size: 100px;
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.1s ease;
+      animation: float 2s infinite ease-in-out;
+      filter: drop-shadow(0 10px 15px rgba(0, 0, 0, 0.4));
+    }
+
+    .potato:active {
+      transform: scale(0.85);
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-15px); }
+    }
+
+    .chip {
+      position: absolute;
+      font-size: 40px;
+      pointer-events: none;
+      animation: flyOut 0.8s forwards ease-out;
+      filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.3));
+    }
+
+    @keyframes flyOut {
+      0% {
+        opacity: 1;
+        transform: translate(0, 0) rotate(0deg) scale(0.5);
+      }
+      100% {
+        opacity: 0;
+        transform: translate(var(--tw-x), var(--tw-y)) rotate(360deg) scale(1.2);
+      }
+    }
+
+    /* PAGE 2 STYLES */
+    .kitchen-table {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+      margin-top: 5px;
+    }
+
+    .slice-container {
+      position: relative;
+      background: rgba(0, 0, 0, 0.25);
+      border: 3px dashed #ffd700;
+      border-radius: 50%;
+      width: 180px;
+      height: 180px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+    }
+
+    .sliced-potatoes {
+      font-size: 80px;
+      user-select: none;
+      animation: pulse 3s infinite ease-in-out;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.06); }
+    }
+
+    .ingredients-grid {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+      max-width: 500px;
+      padding: 0 10px;
+    }
+
+    .ingredient-card {
+      background: rgba(255, 255, 255, 0.1);
+      border: 2px solid rgba(255, 215, 0, 0.4);
+      border-radius: 15px;
+      padding: 10px 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      backdrop-filter: blur(5px);
+      user-select: none;
+    }
+
+    .ingredient-card:hover {
+      transform: translateY(-5px);
+      background: rgba(255, 255, 255, 0.2);
+      border-color: #ffd700;
+      box-shadow: 0 8px 15px rgba(0,0,0,0.3);
+    }
+
+    .ingredient-card.selected {
+      background: rgba(255, 215, 0, 0.3);
+      border-color: #ffd700;
+      box-shadow: 0 0 15px rgba(255, 215, 0, 0.6);
+    }
+
+    .ingredient-icon {
+      font-size: 35px;
+      margin-bottom: 5px;
+    }
+
+    .ingredient-name {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: #fff;
+    }
+
+    .effect-particle {
+      position: absolute;
+      font-size: 30px;
+      pointer-events: none;
+      animation: dropSeasoning 0.6s forwards ease-in;
+    }
+
+    @keyframes dropSeasoning {
+      0% {
+        opacity: 1;
+        transform: translateY(-40px) scale(0.8);
+      }
+      100% {
+        opacity: 0;
+        transform: translateY(20px) scale(1.2);
+      }
+    }
+
+    .btn-fry {
+      background: #ffd700;
+      color: #4a2d27;
+      font-family: "Rubik", sans-serif;
+      font-weight: 700;
+      font-size: 1.2rem;
+      padding: 12px 28px;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      box-shadow: 0 5px 15px rgba(255, 215, 0, 0.4);
+      transition: all 0.2s ease;
+      animation: pulse 1.5s infinite;
+      margin-top: 10px;
+    }
+
+    .btn-fry:hover {
+      transform: scale(1.08);
+      background: #fff;
+    }
+
+    /* PAGE 3 STYLES: Deep Fryer */
+    .fryer-container {
+      position: relative;
+      width: 240px;
+      height: 240px;
+      background: radial-gradient(circle, #ff9900 0%, #cc3300 100%);
+      border: 6px solid #ffd700;
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      box-shadow: 0 0 30px rgba(255, 102, 0, 0.8);
+      overflow: hidden;
+      margin: 15px 0;
+      transition: box-shadow 0.8s ease, background 0.8s ease;
+    }
+
+    /* Yellow Glowing Fryer Container when ready */
+    .fryer-container.yellow-glow {
+      background: radial-gradient(circle, #ffe600 0%, #ff8c00 100%) !important;
+      box-shadow: 0 0 60px #ffd700, 0 0 100px rgba(255, 215, 0, 0.8) !important;
+    }
+
+    .cooking-chips {
+      font-size: 75px;
+      animation: sizzle 0.2s infinite alternate ease-in-out;
+      user-select: none;
+    }
+
+    .clickable-chips {
+      cursor: pointer !important;
+      animation: bounce 0.6s infinite alternate ease-in-out !important;
+    }
+
+    @keyframes sizzle {
+      0% { transform: translate(-3px, -3px) rotate(-2deg); }
+      100% { transform: translate(3px, 3px) rotate(2deg); }
+    }
+
+    @keyframes bounce {
+      0% { transform: scale(1); }
+      100% { transform: scale(1.18); }
+    }
+
+    .bubble {
+      position: absolute;
+      font-size: 24px;
+      pointer-events: none;
+      animation: bubbleUp 1s infinite ease-in;
+    }
+
+    @keyframes bubbleUp {
+      0% {
+        opacity: 1;
+        transform: translateY(60px) scale(0.5);
+      }
+      100% {
+        opacity: 0;
+        transform: translateY(-80px) scale(1.3);
+      }
+    }
+
+    /* PAGE 4 STYLES: Empty Plate & Leftovers */
+    .plate-container {
+      position: relative;
+      width: 230px;
+      height: 230px;
+      background: #f4f4f4;
+      border: 12px solid #ddd;
+      border-radius: 50%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      box-shadow: inset 0 0 20px rgba(0,0,0,0.2), 0 10px 25px rgba(0,0,0,0.5);
+      margin: 15px 0;
+      animation: popIn 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    @keyframes popIn {
+      0% { transform: scale(0); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    .crumbs {
+      font-size: 55px;
+      user-select: none;
+      filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2));
+      animation: pulse 2s infinite ease-in-out;
+    }
+
+    .thanks-card {
+      background: rgba(0, 0, 0, 0.4);
+      border: 2px solid #ffd700;
+      border-radius: 20px;
+      padding: 18px 25px;
+      text-align: center;
+      margin-top: 10px;
+      max-width: 85%;
+      backdrop-filter: blur(5px);
+    }
+
+    .thanks-text {
+      color: #ffd700;
+      font-size: 1.4rem;
+      font-weight: 700;
+      margin: 0;
+      line-height: 1.35;
+      text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+    }
+
+    .btn-reset {
+      background: transparent;
+      border: 2px solid #ffd700;
+      color: #ffd700;
+      font-family: "Rubik", sans-serif;
+      font-weight: 600;
+      font-size: 1.1rem;
+      padding: 8px 20px;
+      border-radius: 20px;
+      cursor: pointer;
+      margin-top: 15px;
+      transition: all 0.2s ease;
+    }
+
+    .btn-reset:hover {
+      background: #ffd700;
+      color: #4a2d27;
+    }
+
+    /* FOOTER STYLE */
+    .site-footer {
+      position: fixed;
+      bottom: 10px;
+      text-align: center;
+      font-size: 0.8rem;
+      font-weight: 400;
+      color: #ffffff;
+      letter-spacing: 0.5px;
+      opacity: 0.85;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8);
+      z-index: 100;
+      pointer-events: none;
+    }
+
+    /* Confetti Particle */
+    .confetti {
+      position: fixed;
+      width: 10px;
+      height: 10px;
+      top: -10px;
+      z-index: 99;
+      pointer-events: none;
+      animation: confettiFall 2.5s linear forwards;
+    }
+
+    @keyframes confettiFall {
+      to {
+        transform: translateY(105vh) rotate(720deg);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- PAGE 1: Entrance & Slicer -->
+  <div id="page1" class="page">
+    <h1>🥔 Starving? OK then api Ala kamu 😋🍽️</h1>
+    <p>Click the potato to process crisp perfection.</p>
+
+    <div class="factory-floor">
+      <div class="potato" id="potato" onclick="slicePotato()">🥔</div>
+    </div>
+  </div>
+
+  <!-- PAGE 2: Sliced Potato & Ingredients Prep -->
+  <div id="page2" class="page hidden">
+    <h1>🔪 Stage 2: Ingredients Prep 🔪</h1>
+    <h2>Select ALL 4 ingredients below to season your potato!</h2> 
+    <p class="subtitle-note">(ala gediya kaali walata kapala thiyenne kiyala hithagnna😓)</p>
+
+    <div class="kitchen-table">
+      <div class="slice-container" id="sliceBowl">
+        <div class="sliced-potatoes">🥔</div>
+      </div>
+
+      <div class="ingredients-grid">
+        <div class="ingredient-card" id="ing-oil" onclick="addSeasoning('🧴', 'oil')">
+          <div class="ingredient-icon">🧴</div>
+          <div class="ingredient-name">Vegetable Oil</div>
+        </div>
+
+        <div class="ingredient-card" id="ing-salt" onclick="addSeasoning('🧂', 'salt')">
+          <div class="ingredient-icon">🧂</div>
+          <div class="ingredient-name">Sea Salt</div>
+        </div>
+
+        <div class="ingredient-card" id="ing-chili" onclick="addSeasoning('🌶️', 'chili')">
+          <div class="ingredient-icon">🌶️</div>
+          <div class="ingredient-name">Chili Powder</div>
+        </div>
+
+        <div class="ingredient-card" id="ing-garlic" onclick="addSeasoning('🧄', 'garlic')">
+          <div class="ingredient-icon">🧄</div>
+          <div class="ingredient-name">Garlic Seasoning</div>
+        </div>
+      </div>
+
+      <button id="fryBtn" class="btn-fry hidden" onclick="goToFryer()">🔥 Deep Fry My Chips! 🔥</button>
+    </div>
+  </div>
+
+  <!-- PAGE 3: Deep Fryer Stage -->
+  <div id="page3" class="page hidden">
+    <h1>🔥 Stage 3: Sizzling Deep Fryer 🔥</h1>
+    <p id="fryerStatus">Cooking in hot oil... Listen to that sizzle!</p>
+
+    <div class="fryer-container" id="fryer">
+      <div class="cooking-chips" id="fryerChips">🥔💥</div>
+    </div>
+  </div>
+
+  <!-- PAGE 4: Empty Plate & Thanks Stage -->
+  <div id="page4" class="page hidden">
+    <h1>Yayyy Yayy All Gone! 🍽️🥳</h1>
+    <p>(Dan kaala iwarai, bada piruna kiyala hithaganna... 😂)</p>
+
+    <div class="plate-container">
+      <div class="crumbs">🍽️😉</div>
+    </div>
+
+    <div class="thanks-card">
+      <h2 class="thanks-text">Kaala iwara wela nikan hitiyama harida?😠 Say Thanks to Idusha!!😒</h2>
+      <p style="margin: 8px 0 0 0; font-size: 1rem;">ehenam api ayeth ala chips kamuu😁❤️.</p>
+    </div>
+
+    <button class="btn-reset" onclick="resetFactory()">🔄 Make More Chips!</button>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="site-footer">
+    © Ala Chips by Chef Idushaa Ravindii 👩🏻‍🍳
+  </div>
+
+  <script>
+    let selectedIngredients = new Set();
+    let bubbleInterval;
+
+    // Web Audio API Synth Effects
+    const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+
+    function playSound(type) {
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      
+      const now = audioCtx.currentTime;
+
+      if (type === 'slice') {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(600, now);
+        osc.frequency.exponentialRampToValueAtTime(100, now + 0.15);
+        gain.gain.setValueAtTime(0.3, now);
+        gain.gain.linearRampToValueAtTime(0.01, now + 0.15);
+        osc.start(now);
+        osc.stop(now + 0.15);
+      } else if (type === 'pop') {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(300, now);
+        osc.frequency.exponentialRampToValueAtTime(800, now + 0.1);
+        gain.gain.setValueAtTime(0.2, now);
+        gain.gain.linearRampToValueAtTime(0.01, now + 0.1);
+        osc.start(now);
+        osc.stop(now + 0.1);
+      } else if (type === 'crunch') {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(150, now);
+        osc.frequency.linearRampToValueAtTime(400, now + 0.2);
+        gain.gain.setValueAtTime(0.4, now);
+        gain.gain.linearRampToValueAtTime(0.01, now + 0.2);
+        osc.start(now);
+        osc.stop(now + 0.2);
+      } else if (type === 'cheer') {
+        // Synthesizing a Crowd Cheering / Celebration Fanfare Sound
+        const freqs = [523.25, 659.25, 783.99, 1046.50]; // C Major Chord
+        freqs.forEach((freq, idx) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, now + (idx * 0.08));
+          gain.gain.setValueAtTime(0, now + (idx * 0.08));
+          gain.gain.linearRampToValueAtTime(0.2, now + (idx * 0.08) + 0.05);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 1.2);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now + (idx * 0.08));
+          osc.stop(now + 1.2);
+        });
+
+        // Crowd Noise Layer
+        const bufferSize = audioCtx.sampleRate * 1.5;
+        const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+        const data = buffer.getChannelData(0);
+        for (let i = 0; i < bufferSize; i++) {
+          data[i] = Math.random() * 2 - 1;
+        }
+
+        const noise = audioCtx.createBufferSource();
+        noise.buffer = buffer;
+
+        const filter = audioCtx.createBiquadFilter();
+        filter.type = 'bandpass';
+        filter.frequency.setValueAtTime(1000, now);
+        filter.Q.setValueAtTime(3, now);
+
+        const noiseGain = audioCtx.createGain();
+        noiseGain.gain.setValueAtTime(0.01, now);
+        noiseGain.gain.linearRampToValueAtTime(0.25, now + 0.3);
+        noiseGain.gain.exponentialRampToValueAtTime(0.001, now + 1.5);
+
+        noise.connect(filter);
+        filter.connect(noiseGain);
+        noiseGain.connect(audioCtx.destination);
+
+        noise.start(now);
+        noise.stop(now + 1.5);
+      }
+    }
+
+    function slicePotato() {
+      playSound('slice');
+      const floor = document.querySelector('.factory-floor');
+      
+      for (let i = 0; i < 5; i++) {
+        const chip = document.createElement('div');
+        chip.classList.add('chip');
+        chip.innerText = '🔪';
+        
+        const x = (Math.random() - 0.5) * 300;
+        const y = (Math.random() - 0.5) * 300;
+        
+        chip.style.setProperty('--tw-x', `${x}px`);
+        chip.style.setProperty('--tw-y', `${y}px`);
+        
+        floor.appendChild(chip);
+        
+        setTimeout(() => chip.remove(), 800);
+      }
+
+      setTimeout(() => {
+        document.getElementById('page1').classList.add('hidden');
+        document.getElementById('page2').classList.remove('hidden');
+      }, 400);
+    }
+
+    function addSeasoning(icon, id) {
+      playSound('pop');
+      const bowl = document.getElementById('sliceBowl');
+
+      // Highlight ingredient card
+      document.getElementById(`ing-${id}`).classList.add('selected');
+      selectedIngredients.add(id);
+
+      // Particle effect
+      for (let i = 0; i < 5; i++) {
+        const particle = document.createElement('div');
+        particle.classList.add('effect-particle');
+        particle.innerText = icon;
+
+        const offsetX = (Math.random() - 0.5) * 120;
+        particle.style.left = `calc(50% + ${offsetX}px)`;
+        particle.style.top = `20px`;
+
+        bowl.appendChild(particle);
+
+        setTimeout(() => particle.remove(), 600);
+      }
+
+      // Show Deep Fry button ONLY when all 4 ingredients are selected
+      if (selectedIngredients.size === 4) {
+        document.getElementById('fryBtn').classList.remove('hidden');
+      }
+    }
+
+    function goToFryer() {
+      document.getElementById('page2').classList.add('hidden');
+      document.getElementById('page3').classList.remove('hidden');
+
+      const fryer = document.getElementById('fryer');
+      const bubbles = ['😋', '🔥', '💥', '✨'];
+
+      // Start Emoji Flow
+      bubbleInterval = setInterval(() => {
+        playSound('pop');
+        const b = document.createElement('div');
+        b.classList.add('bubble');
+        b.innerText = bubbles[Math.floor(Math.random() * bubbles.length)];
+        
+        const offsetX = (Math.random() - 0.5) * 160;
+        b.style.left = `calc(50% + ${offsetX}px)`;
+        
+        fryer.appendChild(b);
+        setTimeout(() => b.remove(), 1000);
+      }, 200);
+
+      // After 3 Seconds: Chips Ready -> STOP Emoji Flow, Add Glows & PLAY CHEERING SOUND!
+      setTimeout(() => {
+        clearInterval(bubbleInterval); // Stop emoji flow!
+
+        // Play cheering audio
+        playSound('cheer');
+
+        // Add Yellow Glows
+        document.body.classList.add('ready-glow');
+        fryer.classList.add('yellow-glow');
+
+        const chipsEl = document.getElementById('fryerChips');
+        chipsEl.innerText = '🍟✨';
+        chipsEl.classList.add('clickable-chips');
+        document.getElementById('fryerStatus').innerText = 'CRISP PERFECTION ACHIEVED! Click chips to eat! 😋';
+        
+        chipsEl.onclick = goToPage4;
+      }, 3000);
+    }
+
+    function triggerConfetti() {
+      const colors = ['#ffd700', '#ff4500', '#ffffff', '#ff69b4', '#00e5ff'];
+      for (let i = 0; i < 40; i++) {
+        const confetti = document.createElement('div');
+        confetti.classList.add('confetti');
+        confetti.style.left = Math.random() * 100 + 'vw';
+        confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+        confetti.style.animationDuration = (Math.random() * 1.5 + 1.5) + 's';
+        document.body.appendChild(confetti);
+
+        setTimeout(() => confetti.remove(), 3000);
+      }
+    }
+
+    function goToPage4() {
+      playSound('crunch');
+      // Remove Page 3 glows when moving to Page 4
+      document.body.classList.remove('ready-glow');
+      document.getElementById('fryer').classList.remove('yellow-glow');
+
+      document.getElementById('page3').classList.add('hidden');
+      document.getElementById('page4').classList.remove('hidden');
+      triggerConfetti();
+    }
+
+    function resetFactory() {
+      selectedIngredients.clear();
+      document.querySelectorAll('.ingredient-card').forEach(card => card.classList.remove('selected'));
+      
+      // Clear glows
+      document.body.classList.remove('ready-glow');
+      const fryer = document.getElementById('fryer');
+      fryer.classList.remove('yellow-glow');
+
+      const chipsEl = document.getElementById('fryerChips');
+      chipsEl.innerText = '🥔💥';
+      chipsEl.classList.remove('clickable-chips');
+      chipsEl.onclick = null;
+      document.getElementById('fryerStatus').innerText = 'Cooking in hot oil... Listen to that sizzle!';
+      document.getElementById('fryBtn').classList.add('hidden');
+
+      document.getElementById('page4').classList.add('hidden');
+      document.getElementById('page1').classList.remove('hidden');
+    }
+  </script>
+</body>
+</html>
